@@ -67,17 +67,20 @@ template-rbnx/
 ├── primitives/
 │   └── mock_chassis/
 │       ├── package_manifest.yaml
+│       ├── config.spec                    # accepted config fields and semantics
 │       ├── scripts/{build,start}.sh
 │       ├── docker/{Dockerfile,entrypoint.sh}
 │       └── mock_chassis/main.py
 ├── services/
 │   └── my_navigate/
 │       ├── package_manifest.yaml
+│       ├── config.spec
 │       ├── scripts/{build,start}.sh
 │       └── my_navigate/main.py
 └── skills/
     └── say_hello/
         ├── package_manifest.yaml
+        ├── config.spec
         ├── scripts/{build,start}.sh
         ├── capabilities/
         │   ├── lib/say_hello/srv/SayHello.srv
@@ -87,6 +90,13 @@ template-rbnx/
 ```
 
 ## Customizing
+
+Each package's `config.spec` documents the mapping accepted under its
+`config:` entry in `robonix_manifest.yaml`. Keep it beside
+`package_manifest.yaml` and describe every deployment-facing field with its
+type, unit, default, meaning, and constraints. It is a human- and
+tool-readable reference, not a second runtime schema: the package remains
+responsible for parsing and validating the values.
 
 - **Replace `mock_chassis`** with your real driver: keep the same
   contract IDs (`robonix/primitive/chassis/{driver,move,twist_in,odom}`),
