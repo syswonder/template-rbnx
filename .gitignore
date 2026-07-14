@@ -1,6 +1,8 @@
 # rbnx build artefacts (codegen output, docker stamps, instance JSON, logs).
 **/rbnx-build/
 **/rbnx-boot/
+logs/
+.env
 
 # Stray __pycache__ from running the python entry points natively.
 **/__pycache__/

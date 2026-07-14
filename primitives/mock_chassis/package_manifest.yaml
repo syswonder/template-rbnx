@@ -1,15 +1,13 @@
 manifestVersion: 1
 
 package:
-  name: com.example.template.mock_chassis
+  name: robonix.primitive.template.mock_chassis
   version: 0.1.0
-  vendor: example
   description: Mock chassis primitive — fake odometry + /cmd_vel echo, runs in a ROS 2 docker container.
+  tags: [primitive, chassis, template, ros2, docker]
+  maintainers:
+    - Syswonder <contact@syswonder.org>
   license: MIT
-
-# cap_id is what shows up in `rbnx caps`. Convention: short name, same
-# across the three places it appears (atlas, package, manifest).
-capability_id: mock_chassis
 
 build: bash scripts/build.sh
 start: bash scripts/start.sh
@@ -22,3 +20,5 @@ capabilities:
   - name: robonix/primitive/chassis/move
   - name: robonix/primitive/chassis/twist_in
   - name: robonix/primitive/chassis/odom
+
+depends: []

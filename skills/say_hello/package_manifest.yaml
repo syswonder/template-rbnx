@@ -1,13 +1,13 @@
 manifestVersion: 1
 
 package:
-  name: com.example.template.say_hello
+  name: robonix.skill.template.say_hello
   version: 0.1.0
-  vendor: example
   description: Greeting skill template — owns its own contracts, exposes one MCP tool.
+  tags: [skill, greeting, template]
+  maintainers:
+    - Syswonder <contact@syswonder.org>
   license: MIT
-
-capability_id: say_hello
 
 build: bash scripts/build.sh
 start: bash scripts/start.sh
@@ -18,3 +18,5 @@ start: bash scripts/start.sh
 capabilities:
   - name: robonix/skill/say_hello/driver
   - name: robonix/skill/say_hello/say
+
+depends: []

@@ -88,34 +88,34 @@ def navigate(req: Navigate_Request) -> Navigate_Response:
     # TODO(planner): actually plan + drive. For now we just record.
     return Navigate_Response(
         accepted=True,
-        goal_id=goal_id,
-        status_message="stub planner accepted goal",
+        run_id=goal_id,
+        detail="stub planner accepted goal",
     )
 
 
-@my_navigate.mcp("robonix/service/navigation/status")
+@my_navigate.mcp("robonix/service/navigation/navigate/status")
 def status(req: GetNavigationStatus_Request) -> GetNavigationStatus_Response:
-    """Poll progress. Empty goal_id == latest goal."""
+    """Poll progress. Empty run_id means the latest goal."""
     with _state["lock"]:
-        gid = req.goal_id or _state["active_task_id"]
+        gid = req.run_id or _state["active_task_id"]
         active = bool(gid) and gid == _state["active_task_id"] and _state["active_goal"] is not None
     return GetNavigationStatus_Response(
         known=bool(gid),
-        status="running" if active else "idle",
-        terminal=not active,
+        state="RUNNING" if active else "SUCCEEDED",
+        detail="stub goal is active" if active else "no active stub goal",
     )
 
 
-@my_navigate.mcp("robonix/service/navigation/cancel")
+@my_navigate.mcp("robonix/service/navigation/navigate/cancel")
 def cancel(req: CancelNavigation_Request) -> CancelNavigation_Response:
-    """Abort the active goal. Idempotent. Empty goal_id targets the active goal."""
+    """Abort the active goal. Idempotent. Empty run_id targets the active goal."""
     with _state["lock"]:
         was_active = _state["active_goal"] is not None
         _state["active_goal"] = None
         _state["active_task_id"] = ""
     return CancelNavigation_Response(
         accepted=True,
-        status_message="cancelled" if was_active else "no active goal",
+        detail="cancelled" if was_active else "no active goal",
     )
 
 

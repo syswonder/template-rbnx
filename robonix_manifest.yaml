@@ -1,6 +1,15 @@
 manifestVersion: 1
 name: rbnx-template-deploy
 
+catalog:
+  name: robonix.robot.template.desktop
+  version: 0.1.0
+  description: Minimal desktop deployment template for Robonix.
+  license: MIT
+  tags: [robot, deploy, template, desktop]
+  maintainers:
+    - Syswonder <contact@syswonder.org>
+
 # Robonix system services. atlas / executor / pilot / liaison ship with
 # robonix-cli; rbnx boot spawns them in this order before any user
 # package. pilot needs a VLM upstream — fill the env vars in your shell
@@ -8,6 +17,8 @@ name: rbnx-template-deploy
 system:
   atlas:    { listen: 127.0.0.1:50051, log: info }
   executor: { listen: 127.0.0.1:50061, log: info }
+  soma:
+    robot_yaml: ./soma.yaml
   pilot:
     listen: 127.0.0.1:50071
     log: info

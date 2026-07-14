@@ -16,6 +16,7 @@ care which physical chassis is mounted.
 from __future__ import annotations
 
 import logging
+import json
 import math
 import threading
 import time
@@ -25,7 +26,7 @@ from robonix_api import Primitive, Ok, Err, Deferred
 mock_chassis = Primitive(id="mock_chassis", namespace="robonix/primitive/chassis")
 
 import chassis_pb2          # type: ignore  # noqa: E402  (codegen)
-import nav_msgs_pb2         # type: ignore  # noqa: E402
+import std_msgs_pb2         # type: ignore  # noqa: E402
 from geometry_msgs.msg import Twist  # noqa: E402
 from nav_msgs.msg import Odometry    # noqa: E402
 
@@ -56,10 +57,13 @@ _stop = threading.Event()
 def move(req, ctx):
     """One-shot move command. TODO: replace with your real chassis
     motion controller. Stub just records the velocity and returns ok."""
-    _state["vx"] = float(req.linear_x)
-    _state["wz"] = float(req.angular_z)
+    command = req.command
+    _state["vx"] = float(command.linear_x)
+    _state["wz"] = float(command.angular_z)
     log.info("move: linear=%.2f angular=%.2f", _state["vx"], _state["wz"])
-    return chassis_pb2.ExecuteMoveCommand_Response(success=True)
+    return chassis_pb2.ExecuteMoveCommand_Response(
+        status=std_msgs_pb2.String(data=json.dumps({"status": "accepted"}))
+    )
 
 
 # ── ROS 2 subscription: chassis/twist_in (consumers publish to drive) ─

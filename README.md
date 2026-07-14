@@ -1,4 +1,4 @@
-# template_rbnx — Robonix deploy template
+# template-rbnx — Robonix deployment template
 
 Minimum viable Robonix deploy that boots end-to-end on a desktop
 without any robotic hardware or simulator. Clone, build, boot, chat.
@@ -11,15 +11,16 @@ Contains one of each package kind so you can see the full pattern:
 | `service`   | `my_navigate`    | Native Python. `on_init` finds chassis via `atlas.find + cap.connect`, declares own MCP tools (`navigate / status / cancel` from built-in `robonix/service/navigation/*`). Stub planner — replace with A* / Pure Pursuit / nav2. |
 | `skill`     | `say_hello`      | Native Python. **Owns its own contract** under `capabilities/` (IDL + toml). Single MCP tool the LLM dispatches via `rbnx chat`. |
 
-System services (atlas / executor / pilot / liaison) ship with
+System services (atlas / executor / pilot / liaison / Soma) ship with
 robonix-cli — `rbnx boot` spawns them automatically.
 
 ## Prerequisites
 
-- robonix toolchain installed: `cargo install` from the
-  [`robonix`](https://github.com/syswonder/robonix) repo's `rust/`
-  workspace (or `make install`), and `rbnx setup <robonix_root>` once
-  so `rbnx path robonix-api` resolves.
+- Robonix `dev-next` installed from the
+  [`syswonder/robonix`](https://github.com/syswonder/robonix/tree/dev-next)
+  repository with `make install` at the repository root. Run
+  `rbnx setup <robonix_root>` once so package build scripts can resolve the
+  source tree.
 - Python 3.10+ with `grpcio-tools` and `mcp[fastmcp]` available.
 - Docker (for the primitive's container).
 - A VLM endpoint reachable by pilot. Any OpenAI-compatible API works.
@@ -27,15 +28,21 @@ robonix-cli — `rbnx boot` spawns them automatically.
 ## Quick start
 
 ```bash
-git clone https://github.com/enkerewpo/template_rbnx.git
-cd template_rbnx
+git clone https://github.com/syswonder/template-rbnx.git
+cd template-rbnx
+
+cp .env.example .env
+# Edit .env, then load it into the current shell.
+set -a
+source .env
+set +a
 
 # Build all 3 packages (codegen + docker image for the primitive).
 rbnx build
 
 # Bring up the whole stack. VLM creds can be in your shell rc or
 # inlined on the command:
-VLM_API_KEY=sk-...  VLM_BASE_URL=https://api.openai.com/v1  VLM_MODEL=gpt-4o-mini  rbnx boot
+rbnx boot
 ```
 
 In another terminal:
@@ -51,8 +58,12 @@ prompt through it.
 ## Layout
 
 ```
-template_rbnx/
+template-rbnx/
+├── .env.example                    # local VLM configuration template
+├── LICENSE                         # MIT license
 ├── robonix_manifest.yaml           # deploy: which packages + their config
+├── soma.yaml                       # mock robot body description for Soma
+├── urdf/mock_robot.urdf            # complete TF/geometry source for the mock robot
 ├── primitives/
 │   └── mock_chassis/
 │       ├── package_manifest.yaml
@@ -93,7 +104,7 @@ After `rbnx boot`:
 | Cap            | Kind      | Contracts (over)                             |
 |----------------|-----------|-----------------------------------------------|
 | `mock_chassis` | primitive | `chassis/driver` (grpc), `chassis/twist_in` (ros2), `chassis/odom` (ros2), `chassis/move` (grpc) |
-| `my_navigate`  | service   | `navigation/driver` (grpc), `navigation/navigate` (mcp), `navigation/status` (mcp), `navigation/cancel` (mcp) |
+| `my_navigate`  | service   | `navigation/driver` (grpc), `navigation/navigate` (mcp), `navigation/navigate/status` (mcp), `navigation/navigate/cancel` (mcp) |
 | `say_hello`    | skill     | `say_hello/driver` (grpc), `say_hello/say` (mcp) |
 
 `rbnx caps -v` after boot prints this same table from the live registry.

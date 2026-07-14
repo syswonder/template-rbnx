@@ -1,0 +1,42 @@
+urdf:
+  path: ./urdf/mock_robot.urdf
+  root_link: base_link
+  model_name: mock_robot
+
+robot:
+  id: mock_robot
+  display_name: Robonix desktop mock robot
+  family: template
+  root_part: base
+  dimensions: { length_m: 0.50, width_m: 0.40, height_m: 0.20 }
+  mass_kg: 5.0
+  passable_door_width_m: 0.60
+  footprint:
+    base_frame: base_link
+    points:
+      - [0.25, 0.20]
+      - [0.25, -0.20]
+      - [-0.25, -0.20]
+      - [-0.25, 0.20]
+  exports:
+    - provider_id: my_navigate
+      capabilities:
+        - { path: robonix/service/navigation/navigate, description: "Accept a 2D navigation goal." }
+  components:
+    - id: base
+      type: mobile_base
+      urdf_link: base_link
+      exports:
+        - provider_id: mock_chassis
+          capabilities:
+            - { path: robonix/primitive/chassis/move, description: "Command the mock chassis." }
+            - { path: robonix/primitive/chassis/odom, description: "Read mock chassis odometry." }
+            - { path: robonix/primitive/chassis/twist_in, description: "Send velocity commands to the mock chassis." }
+
+description:
+  summary: Minimal desktop robot used by the Robonix deployment template.
+  can_do:
+    - Publish mock chassis odometry and accept velocity commands.
+    - Demonstrate package discovery, lifecycle, services, and skills.
+  cannot_do:
+    - Control physical robot hardware.

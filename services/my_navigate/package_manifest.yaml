@@ -1,13 +1,13 @@
 manifestVersion: 1
 
 package:
-  name: com.example.template.my_navigate
+  name: robonix.service.template.my_navigate
   version: 0.1.0
-  vendor: example
   description: Navigation service template — finds a chassis primitive, declares MCP nav tools.
+  tags: [service, navigation, template]
+  maintainers:
+    - Syswonder <contact@syswonder.org>
   license: MIT
-
-capability_id: my_navigate
 
 build: bash scripts/build.sh
 start: bash scripts/start.sh
@@ -17,5 +17,7 @@ start: bash scripts/start.sh
 capabilities:
   - name: robonix/service/navigation/driver
   - name: robonix/service/navigation/navigate
-  - name: robonix/service/navigation/status
-  - name: robonix/service/navigation/cancel
+  - name: robonix/service/navigation/navigate/status
+  - name: robonix/service/navigation/navigate/cancel
+
+depends: []

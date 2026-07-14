@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot name="mock_robot">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.50 0.40 0.20"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.50 0.40 0.20"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>
