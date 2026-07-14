@@ -16,8 +16,8 @@ robonix-cli — `rbnx boot` spawns them automatically.
 
 ## Prerequisites
 
-- Robonix `dev-next` installed from the
-  [`syswonder/robonix`](https://github.com/syswonder/robonix/tree/dev-next)
+- Robonix `dev` installed from the
+  [`syswonder/robonix`](https://github.com/syswonder/robonix/tree/dev)
   repository with `make install` at the repository root. Run
   `rbnx setup <robonix_root>` once so package build scripts can resolve the
   source tree.
