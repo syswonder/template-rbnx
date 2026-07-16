@@ -21,7 +21,7 @@ robonix-cli — `rbnx boot` spawns them automatically.
   repository with `make install` at the repository root. Run
   `rbnx setup <robonix_root>` once so package build scripts can resolve the
   source tree.
-- Python 3.10+ with `grpcio-tools` and `mcp[fastmcp]` available.
+- Python 3.10+ with `grpcio-tools`, `mcp`, `fastmcp` and `PyYAML` available.
 - Docker (for the primitive's container).
 - A VLM endpoint reachable by pilot. Any OpenAI-compatible API works.
 

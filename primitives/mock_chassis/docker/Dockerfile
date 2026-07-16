@@ -21,7 +21,8 @@ RUN set -eux; \
     fi
 ENV PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
     UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
-    HF_ENDPOINT=https://hf-mirror.com
+    HF_ENDPOINT=https://hf-mirror.com \
+    PYTHONDONTWRITEBYTECODE=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3-pip python3-venv \
@@ -29,6 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # robonix Python deps. Pinned conservatively; bump as your cap grows.
 RUN pip3 install --no-cache-dir \
+      "setuptools<80" \
       "grpcio>=1.60" \
       "grpcio-tools>=1.60" \
       "protobuf>=4.25" \
